@@ -55,13 +55,13 @@ Built and refined while hunting real bugs across major open-source Swift reposit
 | Repository | PR | Bug Class | Status |
 | :--- | :--- | :--- | :--- |
 | `apple/swift-nio-http2` | [#584](https://github.com/apple/swift-nio-http2/pull/584) | HPACK `decodeInteger` 32-bit shift bound & 64-bit sign bit | **Merged** |
+| `apple/swift-protobuf` | [#2376](https://github.com/apple/swift-protobuf/pull/2376) | `Google_Protobuf_Duration(rounding:rule:)` `.toNearestOrEven` odd-halfway bug (Lean-proved) | **Merged** |
+| `apple/swift-protobuf` | [#2377](https://github.com/apple/swift-protobuf/pull/2377) | `TextFormatScanner.tryParseFloatString()` missing cursor rewind | **Merged** |
 | `vapor/vapor` | [#3661](https://github.com/vapor/vapor/pull/3661) | Base64 `> 512`-byte fast-path vs. slow-path RFC 4648 divergence | **Merged** |
 | `vapor/vapor` | [#3660](https://github.com/vapor/vapor/pull/3660) | `Base32.relaxed` case-insensitivity & pure-padding BaseN inputs | **Merged** |
 | `danger/swift` | [#679](https://github.com/danger/swift/pull/679) | Unified diff parser omitted `,1` single-line hunk spans | **Merged** |
 | `swiftlang/swift` | [#95588](https://github.com/swiftlang/swift/pull/95588) | `UTF8Span.unicodeScalarsEqual` / `charactersEqual` post-loop exhaustion bug | Open |
 | `apple/swift-nio` | [#3828](https://github.com/apple/swift-nio/pull/3828) | `HTTPEncoder.write(version:)` swapped `(minor, major)` fast path | Open |
-| `apple/swift-protobuf` | [#2376](https://github.com/apple/swift-protobuf/pull/2376) | `Google_Protobuf_Duration(rounding:rule:)` `.toNearestOrEven` odd-halfway bug (Lean-proved) | Open |
-| `apple/swift-protobuf` | [#2377](https://github.com/apple/swift-protobuf/pull/2377) | `TextFormatScanner.tryParseFloatString()` missing cursor rewind | Open |
 | `apple/swift-system` | [#449](https://github.com/apple/swift-system/pull/449), [#450](https://github.com/apple/swift-system/pull/450) | POSIX `_recursiveRemove` subdirectories & `IORing` `UInt32` wraparound | Open |
 | `swiftlang/swift-foundation` | [#2527](https://github.com/swiftlang/swift-foundation/pull/2527) | `_CalendarUtility.floorDiv` zero-numerator & wraparound | Open |
 | `apple/container` | [#2652](https://github.com/apple/container/pull/2652), [#2653](https://github.com/apple/container/pull/2653) | Memory parser bounds & unsigned underflow / `Int64` speed overflow | Open |
