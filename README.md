@@ -54,6 +54,7 @@ Built and refined while hunting real bugs across major open-source Swift reposit
 
 | Repository | PR | Bug Class | Status |
 | :--- | :--- | :--- | :--- |
+| `airbnb/lottie-ios` | [#2722](https://github.com/airbnb/lottie-ios/pull/2722) | `String.equalsKeypath` overlapping prefix/suffix wildcard match | **Merged** |
 | `apple/swift-nio-http2` | [#584](https://github.com/apple/swift-nio-http2/pull/584) | HPACK `decodeInteger` 32-bit shift bound & 64-bit sign bit | **Merged** |
 | `apple/swift-protobuf` | [#2376](https://github.com/apple/swift-protobuf/pull/2376) | `Google_Protobuf_Duration(rounding:rule:)` `.toNearestOrEven` odd-halfway bug (Lean-proved) | **Merged** |
 | `apple/swift-protobuf` | [#2377](https://github.com/apple/swift-protobuf/pull/2377) | `TextFormatScanner.tryParseFloatString()` missing cursor rewind | **Merged** |
