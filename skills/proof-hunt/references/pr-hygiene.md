@@ -16,9 +16,11 @@ Finding a real bug is only half the work—clean PR hygiene is what gets patches
    gh issue list --repo <owner>/<repo> --state all --search "<symbol OR keyword>"
    gh pr list    --repo <owner>/<repo> --state all --search "<symbol OR keyword>"
    ```
-3. **Read `CONTRIBUTING.md` and `.github/PULL_REQUEST_TEMPLATE.md`**:
-   - Check required commit/PR title prefixes (e.g., `[stdlib]` in `swiftlang/swift`).
-   - Check required PR body sections (e.g., `Motivation / Modifications / Result` in `apple/swift-nio`).
+3. **Read `CONTRIBUTING.md` (or `.github/CONTRIBUTING.md` / `CONTRIBUTING.rst`), `AI_TOOL_POLICY.md` / `AGENTS.md`, and `.github/PULL_REQUEST_TEMPLATE.md`**:
+   - **Check issue-first / assignment rules**: Some repos (e.g. `pydantic/pydantic`, `getsentry/sentry-cocoa`) require opening/discussing a GitHub issue first and auto-close or ban unsolicited PRs.
+   - **Check AI disclosure & human-authorship rules**: Some repos (e.g. `llvm/llvm-project`, `modular/modular`, `pandas-dev/pandas`) require human-written PR descriptions, `Assisted-by:` trailers, or specific AI checklists—always stop and hand off to the human author when required.
+   - Check required commit/PR title prefixes (e.g., `[stdlib]` in `swiftlang/swift`, `[ADT]`/`[Support]` in `llvm/llvm-project`).
+   - Check required PR body sections (e.g., `Motivation / Modifications / Result` in `apple/swift-nio`) and changelog/whatsnew rules.
    - Check which base branch PRs should target (`main` vs. a release branch).
 4. **Check existing tests & comments** around the target function to ensure the behavior isn't a documented, intentional trade-off.
 
