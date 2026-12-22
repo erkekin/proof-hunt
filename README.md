@@ -50,10 +50,11 @@ before I open a PR.
 
 ## Real-World Track Record
 
-Built and refined while hunting real bugs across major open-source Swift repositories (including Apple's Swift stdlib, SwiftNIO, SwiftProtobuf, Swift System, Swift Foundation, Apple Container, and Vapor):
+Built and refined while hunting real bugs across major open-source Swift and Python repositories (including Apple's Swift stdlib, SwiftNIO, SwiftProtobuf, Swift System, Swift Foundation, Apple Container, Vapor, Airbnb Lottie, and pytest):
 
 | Repository | PR | Bug Class | Status |
 | :--- | :--- | :--- | :--- |
+| `pytest-dev/pytest` | [#15653](https://github.com/pytest-dev/pytest/pull/15653) | `ApproxScalar.__eq__` treating `bool` actual values as equal to numeric `0`/`1` | **Merged** |
 | `airbnb/lottie-ios` | [#2722](https://github.com/airbnb/lottie-ios/pull/2722) | `String.equalsKeypath` overlapping prefix/suffix wildcard match | **Merged** |
 | `apple/swift-nio-http2` | [#584](https://github.com/apple/swift-nio-http2/pull/584) | HPACK `decodeInteger` 32-bit shift bound & 64-bit sign bit | **Merged** |
 | `apple/swift-protobuf` | [#2376](https://github.com/apple/swift-protobuf/pull/2376) | `Google_Protobuf_Duration(rounding:rule:)` `.toNearestOrEven` odd-halfway bug (Lean-proved) | **Merged** |
