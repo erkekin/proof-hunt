@@ -54,6 +54,8 @@ Built and refined while hunting real bugs across major open-source Swift and Pyt
 
 | Repository | PR | Bug Class | Status |
 | :--- | :--- | :--- | :--- |
+| `apple/swift-nio` | [#3821](https://github.com/apple/swift-nio/pull/3821) | `UInt32.nextPowerOf2ClampedToMax()` 32-bit arithmetic overflow & precondition (Lean-proved) | **Merged** |
+| `apple/swift-nio` | [#3828](https://github.com/apple/swift-nio/pull/3828) | Swapped `(version.major, version.minor)` tuple in `HTTPEncoder.write(version:)` | **Merged** |
 | `pytest-dev/pytest` | [#15653](https://github.com/pytest-dev/pytest/pull/15653) | `ApproxScalar.__eq__` treating `bool` actual values as equal to numeric `0`/`1` | **Merged** |
 | `airbnb/lottie-ios` | [#2722](https://github.com/airbnb/lottie-ios/pull/2722) | `String.equalsKeypath` overlapping prefix/suffix wildcard match | **Merged** |
 | `apple/swift-nio-http2` | [#584](https://github.com/apple/swift-nio-http2/pull/584) | HPACK `decodeInteger` 32-bit shift bound & 64-bit sign bit | **Merged** |
