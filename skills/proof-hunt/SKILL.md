@@ -86,6 +86,7 @@ Before reporting a bug or drafting a fix:
   - Root cause and exact triggering witness
   - Concise explanation of the fix (and Lean proof / equivalence claim if applicable, with clear scope boundaries)
   - Verification summary (tests failed before / passed after, formatter clean)
+- Optional (when you have write access to the target repo): attach a commit-bound **GitHub Pull Request Artifact** (`PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{name}` with `type: "generic"` for Markdown or `type: "embedded_html"` for an interactive HTML report) containing the Lean 4 proof transcript, counterexample table, or before/after visual comparison.
 
 See [references/pr-hygiene.md](references/pr-hygiene.md) for the complete pre-PR checklist.
 
