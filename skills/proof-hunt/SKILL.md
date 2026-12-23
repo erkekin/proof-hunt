@@ -14,11 +14,12 @@ description: >-
 
 `proof-hunt` is a disciplined, multi-pillar workflow for finding **genuinely unintentional, high-impact bugs** and **provably-equivalent optimizations** in real codebases—without wasting time on false positives, duplicate issues, or style nits.
 
-It combines four battle-tested techniques into one pipeline:
-1. **Hypothesis & Variant Auditing** *(Google Project Big Sleep)* — Target high-risk surfaces, form falsifiable failure hypotheses, and sweep sibling functions once a bug class is found.
-2. **Exhaustive Bitvector & Arithmetic Proving** *(`lean-verify` / Lean 4 `bv_decide` & `omega`)* — Prove properties across all $2^{32}$ / $2^{64}$ / $\mathbb{Z}$ inputs, extract exact counterexamples, and **re-prove patches** across 32-bit and 64-bit domains.
-3. **Breeze / Hoare-Logic & Equivalence Discipline** *(Meta `code-proof`)* — Check stateful loop-exit invariants and concurrency interleavings, verify **fast-path vs. slow-path equivalence** (uncovering both divergence bugs and safe optimizations), track model approximations, and **difftest** models against the real runtime.
-4. **Empirical Reproduction & Upstream PR Hygiene** — Never report an unconfirmed lead; verify on untouched `origin/<base>`, check upstream issues/PRs for duplicates, and require fail-before / pass-after tests plus clean linter runs.
+It combines five battle-tested techniques into one pipeline:
+1. **Hypothesis & Variant Auditing** *(Google Project Big Sleep)*: Target high-risk surfaces, form falsifiable failure hypotheses, and sweep sibling functions once a bug class is found.
+2. **Exhaustive Bitvector & Arithmetic Proving** *(`lean-verify` / Lean 4 `bv_decide` & `omega`)*: Prove properties across all $2^{32}$ / $2^{64}$ / $\mathbb{Z}$ inputs, extract exact counterexamples, and **re-prove patches** across 32-bit and 64-bit domains.
+3. **Breeze / Hoare-Logic & Equivalence Discipline** *(Meta `code-proof`)*: Check stateful loop-exit invariants and concurrency interleavings, verify **fast-path vs. slow-path equivalence** (uncovering both divergence bugs and safe optimizations), track model approximations, and **difftest** models against the real runtime.
+4. **Protocol Trace & Refinement Discipline** *(Google DeepMind AlphaProof Code / `code-verification`)*: Keep trusted specifications tiny and human-auditable (minimal TCB, zero `sorry`), model multi-step adversarial message/state traces (Dolev-Yao style for auth, handshakes, framing, and sessions), and inspect lowered IR / compiled behavior where UB or optimizer assumptions can diverge from source intent.
+5. **Empirical Reproduction & Upstream PR Hygiene**: Never report an unconfirmed lead; verify on untouched `origin/<base>`, check upstream issues/PRs for duplicates, and require fail-before / pass-after tests plus clean linter runs.
 
 ---
 
@@ -41,6 +42,7 @@ Focus on high-impact surfaces where subtle edge cases hide from unit tests:
 3. **Bit-level, integer, & rounding arithmetic** (shifts near `bitWidth`, 32-bit vs. 64-bit `Int`/`UInt`, ring-buffer wraparound, `floorDiv`, `toNearestOrEven` rounding).
 4. **Stateful loops & cursor/iterator invariants** (post-loop exhaustion checks, cursor rewind on parse failure, recursive filesystem traversal, slice/index math).
 5. **Concurrency & shared state** (locks, atomics, ring buffers, channel handlers, actor reentrancy).
+6. **Multi-step protocol & auth state machines** (Dolev-Yao adversarial message sequences across HTTP/2 streams, WebSocket/TLS/X.509/JWT verification, session/cookie/redirect handling, and connection pooling) plus **unsafe/UB lowering boundaries** where compiled IR/assembly can violate source-level assumptions.
 
 See [references/hunting-patterns.md](references/hunting-patterns.md) for the full pattern catalog.
 
@@ -56,7 +58,7 @@ For each candidate file/function (5–10 min budget):
 
 ### Phase 3: Formal Modeling & Verification (Lean 4)
 When the property involves arithmetic, bitmasks, shifts, wraparound, rounding, or fast-path/slow-path equivalence:
-1. Write a minimal, self-contained Lean 4 model in a scratch directory (never pollute the target repo).
+1. Write a minimal, self-contained Lean 4 model in a scratch directory (never pollute the target repo). Keep the trusted specification tiny and clearly separated from proof tactics (minimal TCB, zero `sorry`), so you cannot accidentally prove a vacuous spec.
 2. Explicitly note any modeling simplifications (`exact` / `over` / `under` / `divergent`).
 3. Run `bv_decide` (for fixed-width `BitVec 32` / `BitVec 64` bitmath) or `omega` (for unbounded `Int` arithmetic/rounding) to either:
    - **Refute** and extract a concrete counterexample witness, or

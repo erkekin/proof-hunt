@@ -2,12 +2,13 @@
 
 An Agent Skill for **formal-verification bug hunting and provably-equivalent optimization discovery** in real-world codebases.
 
-`proof-hunt` unifies four high-signal methodologies into one repeatable, zero-fluff workflow:
+`proof-hunt` unifies five high-signal methodologies into one repeatable, zero-fluff workflow:
 
-1. **Hypothesis & Variant Auditing** *(inspired by Google Project Big Sleep)* — Prioritize high-risk surfaces (parsers, codecs, bitmath, state machines, concurrency), formulate falsifiable hypotheses, and sweep sibling functions for copy-paste variants.
-2. **Exhaustive Bitvector & Arithmetic Proving** *(`lean-verify` / Lean 4 `bv_decide` & `omega`)* — Search all $2^{32}$ / $2^{64}$ / $\mathbb{Z}$ inputs for edge-case counterexamples, and **re-prove patches** across 32-bit and 64-bit domains so fixes don't introduce boundary regressions.
-3. **Breeze / Hoare-Logic & Equivalence Discipline** *(inspired by Meta's [Code Proof for Everybody](https://research.meta.ai/blog/code-proof-for-everybody))* — Check stateful loop-exit invariants and concurrency interleavings, verify **fast-path vs. slow-path equivalence** (finding both divergence bugs *and* safe optimizations), track approximation ledgers, and difftest Lean models against the real runtime.
-4. **Empirical Reproduction & Upstream PR Hygiene** — Zero unconfirmed leads: reproduce every bug on untouched `origin/main`, deduplicate against upstream issues/PRs, write fail-before/pass-after tests, and pass repo formatters strictly.
+1. **Hypothesis & Variant Auditing** *(inspired by Google Project Big Sleep)*: Prioritize high-risk surfaces (parsers, codecs, bitmath, state machines, concurrency), formulate falsifiable hypotheses, and sweep sibling functions for copy-paste variants.
+2. **Exhaustive Bitvector & Arithmetic Proving** *(`lean-verify` / Lean 4 `bv_decide` & `omega`)*: Search all $2^{32}$ / $2^{64}$ / $\mathbb{Z}$ inputs for edge-case counterexamples, and **re-prove patches** across 32-bit and 64-bit domains so fixes don't introduce boundary regressions.
+3. **Breeze / Hoare-Logic & Equivalence Discipline** *(inspired by Meta's [Code Proof for Everybody](https://research.meta.ai/blog/code-proof-for-everybody))*: Check stateful loop-exit invariants and concurrency interleavings, verify **fast-path vs. slow-path equivalence** (finding both divergence bugs *and* safe optimizations), track approximation ledgers, and difftest Lean models against the real runtime.
+4. **Protocol Trace & Refinement Discipline** *(inspired by Google DeepMind's [AlphaProof Code / `code-verification`](https://google-deepmind.github.io/code-verification/))*: Keep trusted specifications tiny and human-auditable (minimal TCB, zero `sorry`), model multi-step adversarial protocol traces (Dolev-Yao style for auth, handshakes, framing, and sessions), and check lowered IR / compiled behavior when UB or optimizer assumptions can break source-level guarantees.
+5. **Empirical Reproduction & Upstream PR Hygiene**: Zero unconfirmed leads: reproduce every bug on untouched `origin/main`, deduplicate against upstream issues/PRs, write fail-before/pass-after tests, and pass repo formatters strictly.
 
 ---
 
