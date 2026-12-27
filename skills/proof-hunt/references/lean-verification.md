@@ -75,5 +75,17 @@ A Lean proof only speaks for the **Lean model**—never claim "100% bug-free" wi
 
 ## 5. Re-Proving the Patch & Optimization Equivalence
 
-- **Patch verification**: After drafting a fix, write a theorem stating the patched function satisfies the full specification for all legal inputs—not just the single counterexample.
+- **Patch verification**: After drafting a fix, write a theorem stating the patched function satisfies the full specification for all legal inputs, not just the single counterexample.
 - **Optimization verification**: Prove `∀ x, valid x → optimized x = reference x` in Lean 4 before benchmarking. Keep the proof artifact in your scratch folder and summarize the proved domain/assumptions honestly in the PR description.
+
+---
+
+## 6. AlphaProof-Inspired Search & Soundness Discipline
+
+Inspired by Google DeepMind's *Nature* AlphaProof paper (Hubert et al., 2026):
+
+1. **Fast Refutation-First Screening**: When triaging multiple leads, run a low-cost refutation check first (`BitVec 8`/`BitVec 16` or explicit `∃ x, buggy x ≠ spec x`) to kill false positives quickly before investing in full 64-bit proofs.
+2. **Precondition Vacuity Check**: Always include a concrete satisfiability witness (`theorem precond_sat : ∃ x, precond x := by exact ⟨..., by decide⟩`) so an impossible precondition cannot make a theorem vacuously true.
+3. **Hardest-Subgoal-First (AND-Node Priority)**: When a proof splits into multiple branches (32-bit vs. 64-bit, overflow, `Int.min`, empty/adversarial frames), prove the riskiest branch first so flawed patches fail immediately.
+4. **Polya Variant Ladder for Stuck Proofs**: If a 64-bit or general proof times out, (a) downscale to `BitVec 8`/`BitVec 16`, (b) split into intermediate `have`/`suffices` lemmas, (c) reformulate algebraically (`Int` vs. `Nat`, `floor`/`ceil` duality), then (d) lift the proved lemmas back to the full target.
+5. **Resource Caps & Mandatory `#print axioms` Audit**: Run Lean under a shell `timeout` (e.g. `timeout 30 lean file.lean`, with `set_option maxHeartbeats` when needed) and append `#print axioms <theorem>` at the bottom of every proof file to verify zero `sorryAx` and no unintended axioms beyond Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`, plus `bv_decide`'s reflection axiom when using `bv_decide`).

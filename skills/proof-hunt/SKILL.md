@@ -58,12 +58,10 @@ For each candidate file/function (5–10 min budget):
 
 ### Phase 3: Formal Modeling & Verification (Lean 4)
 When the property involves arithmetic, bitmasks, shifts, wraparound, rounding, or fast-path/slow-path equivalence:
-1. Write a minimal, self-contained Lean 4 model in a scratch directory (never pollute the target repo). Keep the trusted specification tiny and clearly separated from proof tactics (minimal TCB, zero `sorry`), so you cannot accidentally prove a vacuous spec.
-2. Explicitly note any modeling simplifications (`exact` / `over` / `under` / `divergent`).
-3. Run `bv_decide` (for fixed-width `BitVec 32` / `BitVec 64` bitmath) or `omega` (for unbounded `Int` arithmetic/rounding) to either:
-   - **Refute** and extract a concrete counterexample witness, or
-   - **Prove** an optimization/patch holds for *all* inputs in domain.
-4. **Difftest** the Lean model (`#eval`) against the real runtime (`swift -e`, `python3`, `cc`, etc.) on boundary inputs to rule out modeling gaps.
+1. **Fast Refutation-First Screening**: Screen candidate hypotheses cheaply before deep proving. Run small-width refutations (`BitVec 8`/`BitVec 16`) or explicit negated goals (`∃ x, impl x ≠ spec x`) to eliminate false leads in seconds, and add a **vacuity check** (`∃ x, precond x`) so you never prove a theorem vacuously from an impossible precondition.
+2. **Minimal TCB & Formalization Fidelity**: Write a minimal, self-contained Lean 4 model in a scratch directory (never pollute the target repo). Keep the trusted specification tiny and clearly separated from proof tactics (zero `sorry`), note any modeling simplifications (`exact` / `over` / `under` / `divergent`), and perform a quick **cycle-consistency self-check** (read the Lean model back into plain English against the real source) alongside **difftesting** (`#eval` vs. `swift -e`, `python3`, `cc`).
+3. **Hardest-Subgoal-First & Polya Variant Ladder**: On multi-branch patches, attack the riskiest edge branch first (`Int.min`, `UInt32.max`, wraparound, empty/adversarial frames) so broken fixes fail fast. If a full 64-bit `bv_decide` or equivalence proof times out, step through a Polya variant ladder: downscale (`BitVec 8`/`16`) -> decompose into intermediate `have`/`suffices` lemmas -> reformulate algebraically -> lift back to 64-bit / `Int`.
+4. **Resource Caps & Final Axiom Audit**: Always run Lean with a wall-clock `timeout` (and `maxHeartbeats` where needed) and finish every proof file with `#print axioms <theorem>` to verify zero `sorryAx` and no unintended custom axioms.
 
 See [references/lean-verification.md](references/lean-verification.md) for Lean 4 templates and pitfalls to avoid.
 
