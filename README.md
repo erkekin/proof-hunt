@@ -55,6 +55,7 @@ Built and refined while hunting real bugs across major open-source Swift and Pyt
 
 | Repository | PR | Bug Class | Status |
 | :--- | :--- | :--- | :--- |
+| `getsentry/sentry-cocoa` | [#10189](https://github.com/getsentry/sentry-cocoa/pull/10189) | `HttpDateParser` non-POSIX locale & non-Gregorian calendar parsing bug | **Merged** |
 | `apple/swift-nio` | [#3821](https://github.com/apple/swift-nio/pull/3821) | `UInt32.nextPowerOf2ClampedToMax()` 32-bit arithmetic overflow & precondition (Lean-proved) | **Merged** |
 | `apple/swift-nio` | [#3828](https://github.com/apple/swift-nio/pull/3828) | Swapped `(version.major, version.minor)` tuple in `HTTPEncoder.write(version:)` | **Merged** |
 | `pytest-dev/pytest` | [#15653](https://github.com/pytest-dev/pytest/pull/15653) | `ApproxScalar.__eq__` treating `bool` actual values as equal to numeric `0`/`1` | **Merged** |
